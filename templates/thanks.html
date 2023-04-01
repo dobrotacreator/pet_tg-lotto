@@ -1,0 +1,99 @@
+{% extends '__base.html' %}
+
+
+{% block thanks %}
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container px-4 px-lg-5">
+        <a class="navbar-brand" href="{{ url('index') }}">
+            <img src="{{ static('img/Logo1.png') }}" width="40" height="40" class="mr-2">
+            Nakrutka 24/7
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span
+                class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
+                <li class="nav-item"><a class="nav-link" aria-current="page" href="{{ url('index') }}">Home</a>
+                </li>
+                <li class="nav-item"><a class="nav-link" href="{{ url('about') }}">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url('prices') }}">Prices</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" id="navbarDropdown" href="{{ url('index') }}" role="button"
+                       data-bs-toggle="dropdown" aria-expanded="false">Shop</a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                        <li><a class="dropdown-item" href="{{ url('index') }}">All Products</a></li>
+                        <li>
+                            <hr class="dropdown-divider"/>
+                        </li>
+                        <li><a class="dropdown-item" href="{{ url('popular') }}">Popular Items</a></li>
+                        <li><a class="dropdown-item" href="{{ url('new') }}">New Arrivals</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <form type="button" class="d-flex">
+                <button class="btn btn-outline-dark" type="submit">
+                    <i class="bi-cart-fill me-1"></i>
+                    Cart
+                    <span class="badge bg-dark text-white ms-1 rounded-pill">1</span>
+                </button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+
+<!-- Спасибо -->
+<div class="container mt-4">
+    <form action="/payment">
+        <input type="hidden" name="price" value="{{ option.current_price }}">
+        <h4 class="d-flex justify-content-between align-items-center mb-3">
+            <span class="text-muted">Ваша корзина</span>
+        </h4>
+        <ul class="list-group mb-3">
+            <li class="list-group-item d-flex justify-content-between lh-condensed">
+                <div>
+                    <h6 class="my-0">{{ option.title }}</h6>
+                </div>
+                <span class="text-muted">{{ option.current_price }}$ за 100шт</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between lh-condensed">
+                <div class="form-group row">
+                    <label class="col-form-label">Имя</label><br>
+                    <input type="text" class="form-control" id="NameId" name="Name"
+                           aria-describedby="NameHelp" placeholder="John Smith"
+                           required="required">
+                    <small id="NameHelp" class="form-text text-muted"></small>
+                    <div class="">
+                    </div>
+                </div>
+            </li>
+            <li class="list-group-item d-flex justify-content-between lh-condensed">
+                <div class="form-group row">
+                    <label for="inputEmail3" class="col-form-label">Телефон / Email / Telegram</label><br>
+                    <input type="text" class="form-control" id="emailAddressId" name="Contact"
+                           aria-describedby="emailAddressHelp" placeholder="jdean@example.com"
+                           required="required" minlength="5">
+                    <small id="emailAddressHelp" class="form-text text-muted"></small>
+                    <div class="">
+                    </div>
+                </div>
+            </li>
+            <li class="list-group-item d-flex justify-content-between lh-condensed">
+                <div class="form-group row">
+                    <label class="col-form-label">Количество</label><br>
+                    <input type="number" class="form-control" id="Count" name="Count"
+                           aria-describedby="CountHelp" placeholder="1000"
+                           required="required" min="100">
+                    <small id="CountHelp" class="form-text text-muted"></small>
+                    <div class="">
+                    </div>
+                </div>
+            </li>
+        </ul>
+        <hr class="mb-4">
+        <button class="btn btn-primary btn-lg btn-block mb-4" type="submit">Перейти к оплате</button>
+    </form>
+</div>
+<!-- Спасибо -->
+{% endblock %}
+

@@ -1,0 +1,62 @@
+{% extends '__base.html' %}
+{% block about %}
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container px-4 px-lg-5">
+        <a class="navbar-brand" href="{{ url('index') }}">
+            <img src="{{ static('img/Logo1.png') }}" width="40" height="40" class="mr-2">
+            Nakrutka 24/7
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span
+                class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
+                <li class="nav-item"><a class="nav-link" aria-current="page" href="{{ url('index') }}">Home</a></li>
+                <li class="nav-item"><a class="nav-link active" href="{{ url('about') }}">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url('prices') }}">Prices</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" id="navbarDropdown" href="{{ url('index') }}" role="button"
+                       data-bs-toggle="dropdown" aria-expanded="false">Shop</a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                        <li><a class="dropdown-item" href="{{ url('index') }}">All Products</a></li>
+                        <li>
+                            <hr class="dropdown-divider"/>
+                        </li>
+                        <li><a class="dropdown-item" href="{{ url('popular') }}">Popular Items</a></li>
+                        <li><a class="dropdown-item" href="{{ url('new') }}">New Arrivals</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <script>
+function A() {
+confirm("Your cart is empty!");
+}
+
+
+            </script>
+            <form class="d-flex" onSubmit="A()">
+                <button class="btn btn-outline-dark" type="submit">
+                    <i class="bi-cart-fill me-1"></i>
+                    Cart
+                    <span class="badge bg-dark text-white ms-1 rounded-pill">0</span>
+                </button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+
+<div class="about-header mb-4 px-3 py-3 pt-md-5 pb-md-4 mx-auto text-center">
+    <h1 class="display-4">About the service</h1>
+    <p class="lead">Nakrutka 24/7 is an automated social promotion service specializing in cheating
+        subscribers, friends and views on Telegram, TikTok, Vkontakte, YouTube and Instagram, and available for
+        round the clock interaction.</p>
+    <p class="lead">You can order individual services or complex SMM promotion from your phone or computer.</p>
+    <p class="lead">Promotion guarantee is valid for 14 days - in case of problems, we will return the lost money and
+        we will help with blocking channels, pages and communities in social networks.</p>
+</div>
+
+{% include 'carusel.html' %}
+
+
+{% endblock %}
